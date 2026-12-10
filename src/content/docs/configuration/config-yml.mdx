@@ -31,10 +31,10 @@ morph-blender:
   visibility: auto
 
 roles:
-  disabled: []
+  disabled:
 
 modifications:
-  disabled: []
+  disabled:
 
 game-creation:
   everyone-can-create: false
@@ -45,6 +45,7 @@ action-log-upload:
   enabled: true
   url: https://logs.among-us-in-minecraft.fantamomo.com
   send-to-players: true
+  ttl: 48h
 
 ai:
   enabled: false
@@ -54,6 +55,9 @@ ai:
     chat-completions-path:
     model-path:
     embeddings-path:
+    responses-api-path:
+    moderations-path:
+    models-path:
   model: google/gemini-2.5-flash
   generate-game-summary: true
   latency-warning: true
@@ -63,6 +67,24 @@ bots:
   only-admins: false
   admin-ignore-bots-limit: true
   max-bots-per-game: 5
+
+voice-chat:
+  enabled: true
+  ignore-voice-chat-installation: false
+  in-game-enabled: true
+  in-game-distance: 10.0
+  in-game-ignore-walls: false
+  lobby-enabled: true
+  meeting-enabled: true
+  dead-players-enabled: true
+  dead-players-can-hear-alive: true
+  require-mod: false
+  fallback-to-text-chat: true
+  fallback-to-text-chat-with-bots: false
+  in-game-disconnect-behavior: continue
+  use-voice-chat-categories: true
+  create-groups: true
+  remove-prev-group: true
 
 animate-scoreboard: true
 ```
@@ -146,9 +168,9 @@ blender: virus
 
 Available animation styles:
 
-* `virus` – Spreading “infection-style” animation
-* `fade` – Smooth fade transition
-* `checker` – Checkerboard pattern transition
+* `virus`: Spreading “infection-style” animation (default, recommended (looks the best))
+* `fade`: Smooth fade transition
+* `checker`: Checkerboard pattern transition
 
 ### visibility
 
@@ -158,10 +180,13 @@ visibility: auto
 
 Controls MineSkin skin visibility:
 
-* `auto` – Recommended automatic selection
-* `unlisted` – Accessible via direct link only
-* `private` – Only visible to your account
-* `public` – Visible to everyone (not recommended)
+* `auto`: Recommended automatic selection  
+  If your MineSkin Account supports private skins, it will be set to `private`.
+  If you don't, it will be set to `unlisted`.
+* `unlisted`: Accessible via direct link only
+* `private`: Only visible to your account  
+  When using 'private', with a MineSkin Account that does not support private skins, it will print a warning in the console and fallback to `unlisted`.
+* `public`: Visible to everyone (not recommended)
 
 ---
 
@@ -278,6 +303,33 @@ send-to-players: true
 
 ---
 
+### ttl
+
+```yaml
+tll: 48h
+```
+
+How long logs are kept on the server before being deleted.
+
+The following format is allowed:
+
+* `5s`
+* `4m`
+* `3h`
+* `2d`
+* `1w`
+
+And any combination of the above. (e.g. '2d 3h 4m 5s').
+
+A value of `0` uses the default value of the server.
+
+:::note[Maxium Value]
+This is only the maximum value on how long the log will be kept on the server.  
+The server might delete the log before it reaches this time limit. (e.g. the default server at 'https://logs.among-us-in-minecraft.fantamomo.com' keeps logs a maximum of 2 days)
+:::
+
+---
+
 ## ai
 
 AI features for summaries and optional integrations via OpenRouter.
@@ -306,7 +358,7 @@ provider:
   type: openrouter
 ```
 
-Currently only **OpenRouter** is supported.
+Currently only **OpenRouter** and **OpenAI** is supported.
 
 Optional fields:
 
@@ -314,6 +366,9 @@ Optional fields:
 * `chat-completions-path`
 * `model-path`
 * `embeddings-path`
+* `responses-api-path`
+* `moderations-path`
+* `models-path`
 
 ---
 
@@ -408,6 +463,251 @@ Maximum number of bots per game (max effective: 9).
 Set to:
 
 * `0` → Unlimited (clamped internally to 9)
+
+---
+
+## voice-chat
+
+Controls [simple voice chat](https://modrinth.com/plugin/simple-voice-chat) features.
+
+### enabled
+
+```yaml
+enabled: true
+```
+
+Enables the voice chat integration with Simple Voice Chat.
+
+### ignore-voice-chat-installation
+
+```yaml
+ignore-voice-chat-installation: false
+```
+
+If `enabled` is set to `false`, but Simple Voice Chat is installed, we will print a warning in the console to say that voice chat is installed but the integration is disabled and recommend to enable it.
+
+### in-game-enabled
+
+```yaml
+in-game-enabled: true
+```
+
+Are players allowed to talk in-game?
+
+:::tip[In Game?]
+In game means the time while players can freely walk around the map and do task. Meetings are not counted.
+:::
+
+---
+
+### in-game-distance
+
+```yaml
+in-game-distance: 10.0
+```
+
+Maximum distance (in blocks) at which players can hear each other during a game.
+
+Setting this value to `0` requires a direct line of sight and forces `in-game-ignore-walls` to be ignored.
+
+:::note[Realistic Sound Propagation]
+Among Us uses its own sound propagation system to simulate how voices would travel in the real world.
+
+Instead of completely blocking voice chat whenever an obstacle is between two players, the system takes the type of obstacle into account and reduces the volume accordingly.
+
+For example, players can still hear each other through fences or iron bars, but at a reduced volume. Solid walls block sound more effectively.
+:::
+
+---
+
+### in-game-ignore-walls
+
+```yaml
+in-game-ignore-walls: false
+```
+
+* `true`: Players can hear each other through walls and other obstacles (still requires to be in the block range of `in-game-distance`).
+* `false`: Players must have a direct line of sight to hear each other.
+
+---
+
+### lobby-enabled
+
+```yaml
+lobby-enabled: true
+```
+
+Controls whether players can talk to each other in the lobby.
+
+---
+
+### meeting-enabled
+
+```yaml
+meeting-enabled: true
+```
+
+* `true`: All players can hear each other during meetings, regardless of distance and obstacles.
+* `false`: The regular in-game voice chat restrictions apply.
+
+---
+
+### dead-players-enabled
+
+```yaml
+dead-players-enabled: true
+```
+
+Controls whether dead players can use voice chat.
+
+If enabled, dead players can hear and talk to each other regardless of distance and obstacles.
+If disabled, dead players can not talk to each other.
+
+---
+
+### dead-players-can-hear-alive
+
+```yaml
+dead-players-can-hear-alive: true
+```
+
+* `true`: Dead players can also hear living players, with the regular in-game voice chat restrictions applied. (aka they need to be within the block range of `in-game-distance`)
+* `false`: Dead players can only hear other dead players.
+
+---
+
+### require-mod
+
+```yaml
+require-mod: false
+```
+
+* `true`: Players must have Simple Voice Chat installed to participate in games.
+* `false`: Players can participate in games without Simple Voice Chat installed.
+
+:::note
+Players without the mod can still join the server, even if this option is enabled.
+
+To block players from joining the server without the mod, please use the [`force_voice_chat` config](https://modrepo.de/minecraft/voicechat/wiki/server_config#:~:text=are%20spectatingfalse-,force_voice_chat,-If%20players%20without) in the Simple Voice Chat plugin.
+:::
+
+---
+
+### fallback-to-text-chat
+
+```yaml
+fallback-to-text-chat: true
+```
+
+Controls what happens if at least one player in a game does not have Simple Voice Chat installed.
+
+* `true`: Voice chat is disabled for everyone in the game and players use text chat instead.
+* `false`: Players with the mod can still use voice chat.
+
+:::caution
+When disabled, players without Simple Voice Chat may be at a disadvantage, as they cannot hear other players talking.
+:::
+
+---
+
+### fallback-to-text-chat-with-bots
+
+```yaml
+fallback-to-text-chat-with-bots: false
+```
+
+Controls what happens if at least one bot is in a game.
+
+* `true`: Voice chat is disabled for everyone in the game and players use text chat instead.
+* `false`: Players can still use voice chat while playing with bots.
+
+:::note[Bots]
+Bots can only communicate through text chat. They cannot hear or send voice messages, even if AI is enabled.
+:::
+
+---
+
+### in-game-disconnect-behavior
+
+```yaml
+in-game-disconnect-behavior: continue
+```
+
+Controls what happens if a player's voice chat disconnects during a game.
+
+Available behaviors:
+
+* `continue`: Voice chat stays enabled for everyone else. The disconnected player is ignored until they reconnect, even if `fallback-to-text-chat` is enabled.
+* `disable`: The `fallback-to-text-chat` setting applies as usual. If enabled, voice chat is disabled for everyone until the player reconnects.
+
+:::note[Lobby]
+This setting only applies during games. In the lobby, `fallback-to-text-chat` always applies.
+:::
+
+---
+
+### use-voice-chat-categories
+
+```yaml
+use-voice-chat-categories: true
+```
+
+Separates voices into different Simple Voice Chat volume categories.
+
+The following categories are available:
+
+* `In game`: Players talking during a game (outside of meetings).
+* `Meetings`: Players talking during a meeting.
+* `Dead`: Dead players talking to each other.
+* `Alive (heard by dead)`: Living players as heard by dead players.
+
+Players can adjust the volume of each category individually in the Simple Voice Chat "Adjust Volumes" menu (press `V`).
+
+Categories are only shown if their corresponding voice chat setting is enabled. (E.g. `In Game` only if `in-game-enabled:)
+
+If disabled, the regular voice chat volume applies to all voices.
+
+:::tip
+Dead players can turn down the volume of `Alive (heard by dead)` to better hear other dead players.
+:::
+
+---
+
+### create-groups
+
+```yaml
+create-groups: true
+```
+
+Controls whether a private Simple Voice Chat group is created for each game.
+
+* `true`: A private group is created for every game. Players are automatically added to the group when they join the game.
+* `false`: No groups are created and players stay in their current groups (depending on `remove-prev-group`).
+
+When enabled, players can see all players in their game and who is currently talking in the voice chat group overlay.
+
+Players are removed from their previous group when joining a game and added back to it after the game, as long as the group still exists.
+
+:::note
+The voice chat restrictions defined above still apply, regardless of whether groups are created or not.
+:::
+
+---
+
+### remove-prev-group
+
+```yaml
+remove-prev-group: true
+```
+
+Used only when `create-groups: false`.
+
+* `true`: Players are removed from their previous voice chat group when joining a game and added back to it after the game, as long as the group still exists.
+* `false`: Players stay in their previous voice chat group.
+
+:::note
+Staying in a previous voice chat group does not allow players to bypass the voice chat restrictions or communicate with other players in that group.
+:::
 
 ---
 
