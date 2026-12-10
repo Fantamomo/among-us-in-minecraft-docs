@@ -18,7 +18,7 @@ Use the following command to register a new area:
 /aua area <name> create
 ```
 
-- `<name>` – The unique name of your area.
+- `<name>`: The unique name of your area.
 
 ---
 
@@ -32,9 +32,9 @@ For the plugin to work correctly, you must define several locations.
 /aua area <name> set <location> <pos> [rotation]
 ```
 
-- `<location>` – The property you want to configure (see the tables below).
-- `<pos>` – The position (`x y z`).
-- `[rotation]` – Optional yaw and pitch (only required for specific locations).
+- `<location>`: The property you want to configure (see the tables below).
+- `<pos>`: The position (`x y z`).
+- `[rotation]`: Optional yaw and pitch (only required for specific locations).
 
 ### Using `@s`
 
@@ -94,7 +94,7 @@ Prevents players from leaving the meeting room during an active meeting.
 | `lightPosMin` | Minimum corner of lever visibility area |
 | `lightPosMax` | Maximum corner of lever visibility area |
 
-Lever blocks must be registered separately — see [Add Light Levers](#add-light-levers) below.
+Lever blocks must be registered separately, see [Add Light Levers](#add-light-levers) below.
 
 ---
 
@@ -128,8 +128,8 @@ Some features are registered via the `add` subcommand rather than `set`.
 /aua area <name> add vents <id> <block>
 ```
 
-- `<id>` – Vent group ID. Vents sharing the same ID are connected to each other.
-- `<block>` – Block position of the vent.
+- `<id>`: Vent group ID. Vents sharing the same ID are connected to each other.
+- `<block>`: Block position of the vent.
 
 ---
 
@@ -159,11 +159,11 @@ Registers a lever block used during the lights sabotage.
 /aua area <name> add tasks <task_id> <block>
 ```
 
-- `<task_id>` – The internal task ID, found at the top of each task's documentation page under **Id**.
-- `<block>` – Position of the block that opens the task GUI.
+- `<task_id>`: The internal task ID, found at the top of each task's documentation page under **Id**.
+- `<block>`: Position of the block that opens the task GUI.
 
 :::caution
-    Some tasks span multiple positions. In that case, an additional ID column will be listed in the task's documentation — make sure to use it.
+    Some tasks span multiple positions. In that case, an additional ID column will be listed in the task's documentation, make sure to use it.
 :::
 
 ---

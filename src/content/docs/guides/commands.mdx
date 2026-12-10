@@ -50,8 +50,8 @@ Permission: `amongus.admin.game.create`
 
 Creates a new game using a configured area.
 
-- `<area>` – Name of the configured game area
-- `[<max_players>]` – Optional maximum player count, muss not be higher then 16
+- `<area>`: Name of the configured game area
+- `[<max_players>]`: Optional maximum player count, muss not be higher then 16
 
 ---
 
@@ -65,8 +65,8 @@ Permission: `amongus.admin.game.join`
 
 Joins the game with the `code`.
 
-- `<code>` – The code of the game
-- `[<targets>]` – The players that should join that game.
+- `<code>`: The code of the game
+- `[<targets>]`: The players that should join that game.
 
 #### List Games
 
@@ -102,10 +102,10 @@ Permission: `amongus.admin.game.task`
 
 Manually control task states for selected players.
 
-- `assign` – Assign tasks
-- `unassign` – Remove assigned tasks
-- `complete` – Mark tasks as completed
-- `<task>` - the task id
+- `assign`: Assign tasks
+- `unassign`: Remove assigned tasks
+- `complete`: Mark tasks as completed
+- `<task>`: the task id
 
 ---
 
@@ -133,8 +133,8 @@ Permission: `amongus.admin.game.kill`
 
 Forces a player to die.
 
-- `<target>` – Player to kill
-- `[<corpse>]` – If a corpse should be spawned
+- `<target>`: Player to kill
+- `[<corpse>]`: If a corpse should be spawned
 
 ---
 
@@ -150,11 +150,11 @@ Manually control role behavior.
 
 Available actions:
 
-- `force` – Force a specific role
-- `block` – Prevent a role from being assigned
-- `unblock` – Remove role restriction
-- `allow` – Explicitly allow a role
-- `team` – Modify team assignment
+- `force`: Force a specific role
+- `block`: Prevent a role from being assigned
+- `unblock`: Remove role restriction
+- `allow`: Explicitly allow a role
+- `team`: Modify team assignment
 
 ---
 
@@ -202,9 +202,9 @@ The sender must:
 /aua settings <key> reset
 ```
 
-- `get` – Shows current and default value
-- `set` – Changes the setting
-- `reset` – Restores default value
+- `get`: Shows current and default value
+- `set`: Changes the setting
+- `reset`: Restores default value
 
 ---
 
@@ -277,7 +277,7 @@ This ensures that administrative and game-related commands work consistently, re
 Selecting players via `@a`, `@p` etc. works like in vanilla Minecraft.
 However, some predicates such as `gamemode=...` are not supported.
 All predicates are supported when using `@s`.
-Other selectors only support `sort` and `limit` — additional predicates will be accepted but have no effect.
+Other selectors only support `sort` and `limit`, additional predicates will be accepted but have no effect.
 
 This limitation exists because some players may no longer be online.
 :::
